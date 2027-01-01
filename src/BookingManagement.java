@@ -16,6 +16,7 @@ public class BookingManagement {
         }
 
         if (checkIn == null || checkOut == null ||
+            checkIn.isBefore(LocalDate.now()) ||
             !checkOut.isAfter(checkIn)) {
             System.out.println("Invalid booking dates.");
             return false;
